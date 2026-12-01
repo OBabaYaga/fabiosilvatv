@@ -103,7 +103,75 @@ function criarPromoPopup() {
   return el;
 }
 
+// -------------------------------------------------------------------
+// Convite discreto para o grupo grátis de apostas no Telegram
+// (canto do ecrã, não bloqueia a página; ✕ esconde por 3 dias,
+// entrar no grupo esconde por 30 dias)
+// -------------------------------------------------------------------
+function agendarTelegram() {
+  const TELEGRAM_ATIVO = true;
+  const TELEGRAM_LINK = 'https://t.me/+IZ6rt8kCZixmNzY0';
+  const TELEGRAM_ATRASO = 7000;
+  // páginas de jogo ficam sem convite, para não atrapalhar
+  const TELEGRAM_SEM = /\/(arena|rally|bilhar|manager|blackjack|crash|dados|minas|plinko|roleta|slots|controlador|404)(\.html)?$/i;
+  if (!TELEGRAM_ATIVO || TELEGRAM_SEM.test(location.pathname) || document.getElementById('tgConvite')) return;
+  const CHAVE = 'fstv_tg_ate';
+  try { if (Date.now() < Number(localStorage.getItem(CHAVE) || 0)) return; } catch (e) { /* ignora */ }
+  const esconderPor = (dias) => { try { localStorage.setItem(CHAVE, String(Date.now() + dias * 864e5)); } catch (e) { /* ignora */ } };
+
+  if (!document.getElementById('tgConviteCss')) {
+    const st = document.createElement('style');
+    st.id = 'tgConviteCss';
+    st.textContent =
+      '.tg-convite{position:fixed;right:92px;bottom:20px;z-index:1050;width:min(330px,calc(100vw - 110px));border-radius:16px;' +
+      'background:rgba(14,22,44,.96);border:1px solid rgba(42,171,238,.45);color:#f5f7ff;' +
+      'box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.2);font-family:var(--f-texto,system-ui,sans-serif);text-decoration:none;' +
+      'transform:translateY(calc(100% + 30px));opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}' +
+      '.tg-convite.ver{transform:none;opacity:1}' +
+      '.tg-link{display:flex;gap:.8rem;align-items:center;padding:.8rem 2.2rem .8rem .8rem;border-radius:16px;color:inherit;text-decoration:none}' +
+      '.tg-convite .tg-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;color:#fff;' +
+      'background:linear-gradient(160deg,#37bbfe,#1e96d4);box-shadow:0 0 0 0 rgba(42,171,238,.55);animation:tgPulso 2.4s ease-out 1s 3}' +
+      '@keyframes tgPulso{0%{box-shadow:0 0 0 0 rgba(42,171,238,.55)}100%{box-shadow:0 0 0 14px rgba(42,171,238,0)}}' +
+      '.tg-convite .tg-txt{display:flex;flex-direction:column;gap:.15rem;min-width:0;line-height:1.25}' +
+      '.tg-convite .tg-tit{font-family:var(--f-titulo,sans-serif);font-weight:700;font-size:1.08rem;letter-spacing:.01em}' +
+      '.tg-convite .tg-sub{font-size:.78rem;color:#c9d2ea}' +
+      '.tg-convite .tg-cta{margin-top:.35rem;align-self:flex-start;font-size:.78rem;font-weight:700;color:#fff;background:#2aabee;padding:.32rem .75rem;border-radius:999px}' +
+      '.tg-link:hover .tg-cta,.tg-link:focus-visible .tg-cta{background:#47bdf7}' +
+      '.tg-link:focus-visible{outline:2px solid #2aabee;outline-offset:2px}' +
+      '.tg-fechar{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#8f9cbf;cursor:pointer;font-size:.9rem}' +
+      '.tg-fechar:hover{color:#fff;background:rgba(255,255,255,.08)}' +
+      '@media (max-width:600px){.tg-convite{right:auto;left:10px;bottom:12px;width:calc(100vw - 96px)}.tg-link{padding:.65rem 2rem .65rem .65rem;gap:.6rem}' +
+      '.tg-convite .tg-ic{width:38px;height:38px;font-size:1.15rem}.tg-convite .tg-sub{font-size:.72rem}}' +
+      '@media (prefers-reduced-motion:reduce){.tg-convite{transition:opacity .2s}.tg-convite .tg-ic{animation:none}}';
+    document.head.appendChild(st);
+  }
+
+  setTimeout(() => {
+    if (document.getElementById('tgConvite')) return;
+    const caixa = document.createElement('div');
+    caixa.id = 'tgConvite';
+    caixa.className = 'tg-convite';
+    caixa.setAttribute('role', 'complementary');
+    caixa.setAttribute('aria-label', 'Grupo grátis de apostas no Telegram');
+    caixa.innerHTML =
+      '<a class="tg-link" href="' + TELEGRAM_LINK + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="tg-ic" aria-hidden="true"><i class="fab fa-telegram-plane"></i></span>' +
+        '<span class="tg-txt"><span class="tg-tit">Apostas grátis no Telegram</span>' +
+        '<span class="tg-sub">Entra no meu grupo e recebe as dicas do dia.</span>' +
+        '<span class="tg-cta">Entrar no grupo</span></span>' +
+      '</a>' +
+      '<button class="tg-fechar" type="button" aria-label="Fechar"><i class="fas fa-xmark" aria-hidden="true"></i></button>';
+    document.body.appendChild(caixa);
+    const link = caixa.querySelector('.tg-link');
+    const sair = () => { caixa.classList.remove('ver'); setTimeout(() => caixa.remove(), 450); };
+    caixa.querySelector('.tg-fechar').addEventListener('click', () => { esconderPor(3); sair(); });
+    link.addEventListener('click', () => { esconderPor(30); setTimeout(sair, 200); });
+    requestAnimationFrame(() => requestAnimationFrame(() => caixa.classList.add('ver')));
+  }, TELEGRAM_ATRASO);
+}
+
 function schedulePromoPopup() {
+  agendarTelegram();
   const promoPopup = document.getElementById('promoPopup') || criarPromoPopup();
   if (!promoPopup) return;
 
