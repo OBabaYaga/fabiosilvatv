@@ -110,7 +110,7 @@ function criarPromoPopup() {
 // -------------------------------------------------------------------
 function agendarTelegram() {
   const TELEGRAM_ATIVO = true;
-  const TELEGRAM_LINK = 'https://t.me/+IZ6rt8kCZixmNzY0';
+  const TELEGRAM_LINK = 'https://t.me/fstips_pt';
   const TELEGRAM_ATRASO = 7000;
   // páginas de jogo ficam sem convite, para não atrapalhar
   const TELEGRAM_SEM = /\/(arena|rally|bilhar|manager|blackjack|crash|dados|minas|plinko|roleta|slots|controlador|404)(\.html)?$/i;
