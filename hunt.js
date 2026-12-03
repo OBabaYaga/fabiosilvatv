@@ -39,9 +39,17 @@ let porId = new Map();
 function indexarSlots() {
   const DB = window.SLOTS_DB;
   if (!DB || !DB.slots) return;
-  DB.slots.forEach((s) => porId.set(s[2], { nome: s[0], prov: DB.providers[s[1]] || '' }));
+  DB.slots.forEach((s) => porId.set(s[2], { nome: s[0], prov: DB.providers[s[1]] || '', img: s[3] || s[2] }));
 }
-const imagemDe = (id) => (window.SLOTS_DB ? window.SLOTS_DB.base + id + '.png?_v=4,dpr=1,width=800' : '');
+// capas: ids antigos (imgxcut) ou "~alias[|ext]" das capas da Betify (altacdn)
+const imagemDe = (id) => {
+  const DB = window.SLOTS_DB; if (!DB) return '';
+  const meta = porId.get(id); const h = String((meta && meta.img) || id || '');
+  if (h[0] !== '~') return DB.base + h + '.png?_v=4,dpr=1,width=800';
+  const [a, e] = h.slice(1).split('|');
+  if (e && e.indexOf('http') === 0) return e;
+  return (DB.alt || 'https://altacdn.com/bf/img/games/') + a + '_thumbnailx2.' + ({ a: 'avif', w: 'webp', p: 'png' }[e] || 'jpg');
+};
 
 // ---------- guardar e ler -----------------------------------------
 function carregar() {
