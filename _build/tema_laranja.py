@@ -8,17 +8,21 @@ import re, colorsys, os, tinycss2
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRE = ':where(html.marca)'
 
+# dez. 2026: a marca passou a aqua (Pantone Aqua Splash 14-4812, ~182 graus).
+# O ficheiro continua a chamar-se tema-laranja.css para nao mexer nas 27 paginas.
+MATIZ = 182
+
 def rodar(r, g, b):
     h, l, s = colorsys.rgb_to_hls(r/255, g/255, b/255)
     hd = h*360
     if max(r, g, b) - min(r, g, b) < 70: return None  # brancos e cinzentos-azulados (texto) ficam
     if 180 <= hd <= 260 and s > 0.12 and l >= 0.36:
         # destaque azul/ciano -> laranja da marca (#ff7a1a anda nos 26 graus)
-        r2, g2, b2 = colorsys.hls_to_rgb(26/360, min(0.62, max(0.5, l)), min(1, max(0.9, s)))
+        r2, g2, b2 = colorsys.hls_to_rgb(MATIZ/360, min(0.68, max(0.55, l)), min(0.6, max(0.45, s)))
         return round(r2*255), round(g2*255), round(b2*255)
     if 265 <= hd <= 340 and s > 0.2:
         # rosas e roxos que tenham ficado de temas antigos -> laranja tambem
-        r2, g2, b2 = colorsys.hls_to_rgb(26/360, min(0.62, max(0.45, l)), min(1, s))
+        r2, g2, b2 = colorsys.hls_to_rgb(MATIZ/360, min(0.68, max(0.5, l)), min(0.6, s))
         return round(r2*255), round(g2*255), round(b2*255)
     return None
 

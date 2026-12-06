@@ -701,3 +701,49 @@ html.marca .footer-nav h4 { font: 700 0.95rem var(--f-titulo); color: var(--text
 html.marca .footer-nav a { display: block; color: var(--texto-2); text-decoration: none; font-size: 0.86rem; padding: 0.18rem 0; }
 html.marca .footer-nav a:hover { color: var(--acao); }
 @media (max-width: 700px) { html.marca .footer-nav { grid-template-columns: 1fr 1fr; } }
+
+/* =====================================================================
+   TEMA AQUA (dezembro 2026) — igual à overlay nova da stream.
+   Cor de destaque: Aqua Splash (Pantone 14-4812). Fundo liso com um fade
+   da esquerda para a direita, sem sol, palmeiras nem grelha.
+   Para voltar ao "After Work" laranja: apaga este bloco.
+   ===================================================================== */
+html.marca {
+  --acao: #6fd0cf;           /* aqua: ações e ao vivo */
+  --acao-escuro: #3fb3b6;
+  --acao-rgb: 111, 208, 207;
+  --sobre-acao: #04262a;     /* texto em cima do aqua (contraste alto) */
+  --linha: rgba(133, 206, 209, 0.14);
+  --linha-forte: rgba(133, 206, 209, 0.36);
+  --primary-2: #9be3e1;
+  --gradient-twitch: linear-gradient(180deg, #8fe0df, var(--acao-escuro));
+  --grelha: transparent;
+}
+html.marca body {
+  background: linear-gradient(90deg, #07142a 0%, #0b2343 38%, #0e3b52 72%, #12575f 100%) fixed;
+}
+/* texto escuro nos botões e pastilhas cheios de aqua */
+html.marca .btn-twitch, html.marca .age-btn-confirm, html.marca .nav-auth .btn-login,
+html.marca .nav-auth button:not(.nav-user-btn), html.marca .btn-primary,
+html.marca .gm-destaque .gm-claim, html.marca .gm-destaque.gm-fogo .gm-claim,
+html.marca .gm-card:not(.gm-destaque) .gm-claim:hover,
+html.marca .pill.live, html.marca .og-play, html.marca .chat-bolha, html.marca .chat-bolha i { color: var(--sobre-acao); }
+html.marca .btn-twitch:hover, html.marca .gm-claim:hover, html.marca .age-btn-confirm:hover,
+html.marca .nav-auth .btn-login:hover, html.marca .btn-primary:hover { background: #9be3e1; color: var(--sobre-acao); }
+html.marca .gm-card:not(.gm-destaque) .gm-claim:hover { background: var(--acao); }
+html.marca .atalho.destaque, html.marca .atalho.destaque strong { color: var(--sobre-acao); }
+html.marca .atalho.destaque small { color: rgba(4, 38, 42, 0.78); }
+html.marca .atalho.destaque i { color: var(--sobre-acao); }
+html.marca ::selection { background: var(--acao); color: var(--sobre-acao); }
+/* topo da página inicial: só o fade, sem desenhos */
+html.marca .horizonte .sol, html.marca .horizonte .palmas { display: none; }
+html.marca .ceu {
+  background: linear-gradient(90deg, #07142a 0%, #0b2343 38%, #0e3b52 72%, #12575f 100%);
+  border-bottom: 1px solid var(--linha-forte); box-shadow: none;
+}
+html.marca .chao { background: transparent; }
+html.marca .chao::before { content: none; }
+html.marca .slogan {
+  color: #effcfc;
+  text-shadow: 0 0 2px #fff, 0 0 10px rgba(133, 206, 209, 0.9), 0 0 28px rgba(111, 208, 207, 0.6), 0 0 60px rgba(63, 179, 182, 0.4);
+}
