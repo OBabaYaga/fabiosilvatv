@@ -574,6 +574,8 @@ if (document.readyState === 'loading') {
     [/pid=150609\b|betlabel/i, 'betlabel'],
     [/pid=198342\b|royalxo/i, 'royalxo'],
     [/pid=155521\b|safecasino/i, 'safecasino'],
+    [/trinocasino|trino/i, 'trino'],
+    [/spellwin/i, 'spell'],
   ];
   function marcaDe(href) {
     for (const [re, m] of PARCEIROS) if (re.test(href)) return m;
